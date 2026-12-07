@@ -1,0 +1,68 @@
+name: Validate PostgreSQL Compose on ARM64
+
+on:
+  push:
+    branches: [validate/postgresql-arm64]
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    steps:
+      - name: Check out the reviewed PR commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e6458f13a2b23ac66baf6f1c1400d7ecf0edca86
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Verify clean source and native ARM64
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'e6458f13a2b23ac66baf6f1c1400d7ecf0edca86'
+          test -z "$(git status --porcelain)"
+          test "$(uname -m)" = aarch64
+          test "$(node -p process.arch)" = arm64
+          git rev-parse HEAD
+          uname -m
+          node --version
+          docker version
+          docker compose version
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Generate disposable test credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          admin_password="$(openssl rand -hex 24)"
+          role_password="$(openssl rand -hex 24)"
+          echo "::add-mask::$admin_password"
+          echo "::add-mask::$role_password"
+          {
+            echo "MCP_DEMO_ADMIN_PASSWORD=$admin_password"
+            echo "MCP_DEMO_ROLE_PASSWORD=$role_password"
+            echo "MCP_PG_TEST_ADMIN_PASSWORD=$admin_password"
+            echo "MCP_PG_TEST_ROLE_PASSWORD=$role_password"
+          } >> "$GITHUB_ENV"
+      - name: Start PostgreSQL with Docker Compose
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose up -d --wait --wait-timeout 90
+          test "$(docker compose exec -T postgres uname -m)" = aarch64
+          test "$(docker image inspect postgres:18 --format '{{.Architecture}}')" = arm64
+          docker image inspect postgres:18 --format '{{.Os}}/{{.Architecture}} {{join .RepoDigests " "}}'
+          docker compose exec -T postgres postgres --version
+      - name: Run PostgreSQL integration suite
+        run: npm run test:integration
+        env:
+          MCP_PG_TEST_ADMIN: demo_admin
+          MCP_PG_TEST_PORT: "55432"
+      - name: Stop the disposable database
+        if: always()
+        run: docker compose down --volumes
