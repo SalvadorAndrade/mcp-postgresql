@@ -1,0 +1,67 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Commit inicial en main y Discovery del Sprint 000 en la rama de desarrollo."
+  ],
+  "blockers": [],
+  "completed": [
+    "Baseline, arquitectura candidata, manifest y catálogo de 20 herramientas publicados."
+  ],
+  "constraints": [
+    "Sprint 001 requiere autorización y catálogo original.",
+    "Solo lectura. Sin gasto adicional ni conexiones a producción."
+  ],
+  "created_at": "2026-12-07T05:34:32Z",
+  "evidence": [
+    {
+      "reference": ".specforge/discovery.json",
+      "summary": "Ejecutado: catálogos Bootstrap VALID y manifest VALID. Recuperado de la conversación de diseño: nombres y propósitos de las 20 herramientas."
+    },
+    {
+      "reference": ".specforge/readiness-discovery.json",
+      "summary": "Ejecutado: G0 READY para Discovery. Evaluación 916d9be6ee799f767a84bf141902ec316d8c5597ba2333a35fd7934a79486efe."
+    },
+    {
+      "reference": ".specforge/readiness-discovery.json",
+      "summary": "Ejecutado: G1 READY para Discovery. Evaluación 38d74b8768569af47382236dee4c512c196f56897cbfe42852cd967aa803ebf9."
+    },
+    {
+      "reference": ".specforge/readiness-discovery.json",
+      "summary": "Ejecutado: G2 READY para Discovery. Evaluación 46b7a6682a28ba32cf4cde265ac51a9dbab2c9a6c75e913239767f7683daa4d5."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-000-discovery-architecture",
+    "context_commit": "c21f9dcfb1840064acc6fa9992c03de81da606c3"
+  },
+  "handoff_id": "hof-c975f164fd9d",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "3f71b91ed5ba195f4cc801709c11dd1062a3a1395a1f57a26b9a730f0c716c93"
+  },
+  "next_action": "Revisar la arquitectura candidata y los propósitos de las 20 herramientas recuperadas antes de autorizar Sprint 001.",
+  "pending": [
+    "Revisar la arquitectura y autorizar, si procede, la especificación e implementación de Sprint 001.",
+    "Definir esquemas de entrada y salida de las 20 herramientas recuperadas.",
+    "Bootstrap Apply pendiente de un generador compatible con MCP stdio en TypeScript."
+  ],
+  "project": {
+    "id": "mcp-postgresql",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-postgresql.git"
+  },
+  "recipient": {
+    "logical_id": "discovery-reviewer",
+    "role": "reviewer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "discovery-architect",
+    "role": "architect"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-50d8da73478a",
+    "sha256": "c54680badf3ad7420266500848b8ee0f2beab8f473e3ac627a9fb5d48c9e5f2d"
+  },
+  "task": "S000 — Discovery y arquitectura"
+}
