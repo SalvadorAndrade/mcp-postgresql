@@ -1,64 +1,114 @@
 # Sprint 000 — Discovery y arquitectura
 
-**Estado** En revisión. Base Git autorizada y publicada. Implementación de Sprint 001 pendiente de aprobación.
+**Estado:** en revisión del Product Owner. La especificación de contratos de Discovery está preparada para revisión; Sprint 001 permanece pendiente de autorización. Este documento define propuestas y criterios, no evidencia de implementación ni aceptación.
 
-## Propósito y alcance
+## Propósito, alcance y límites
 
-MCP PostgreSQL ayudará a desarrolladores y operadores a diagnosticar instancias autorizadas mediante consultas predefinidas de solo lectura. La propuesta original define las siguientes 20 herramientas. Los nombres y propósitos se recuperaron de la conversación de diseño previa a la transferencia. Los esquemas de entradas y salidas se deben concretar durante la especificación de Sprint 001.
+MCP PostgreSQL es un servidor MCP local por stdio para observabilidad y diagnóstico de instancias PostgreSQL que el operador está autorizado a consultar. El alcance inicial excluye SQL arbitrario, lecturas de filas de negocio, DDL/DML, cambios de configuración, acciones de remediación, conexiones a producción y servicios de pago.
 
-## Catálogo recuperado
+El servidor ejecutará consultas fijas del repositorio, con valores vinculados como parámetros. Identificadores de bases, esquemas, tablas e índices se comparan como datos; nunca se interpolan en SQL. No habrá herramienta `execute_sql` ni `EXPLAIN ANALYZE` de consultas provistas por el cliente.
 
-| Herramienta | Propósito |
-| --- | --- |
-| `get_server_info` | Versión y configuración del servidor. |
-| `get_server_health` | Indicadores de salud. |
-| `list_databases` | Bases de datos visibles. |
-| `get_database_stats` | Estadísticas de base de datos. |
-| `list_schemas` | Esquemas visibles. |
-| `list_tables` | Tablas visibles. |
-| `inspect_table` | Columnas, tipos y restricciones. |
-| `get_table_sizes` | Tamaños de almacenamiento. |
-| `get_table_statistics` | Actividad y estadísticas de tablas. |
-| `get_index_statistics` | Uso y estadísticas de índices. |
-| `get_unused_indexes` | Índices sin uso observado en el período estadístico. |
-| `get_sequential_scans` | Estadísticas de escaneos secuenciales. |
-| `get_slow_queries` | Identificadores y métricas agregadas de consultas lentas. |
-| `get_query_statistics` | Estadísticas agregadas de consultas. |
-| `get_active_connections` | Actividad de conexiones. |
-| `get_long_running_transactions` | Transacciones de larga duración. |
-| `get_blocking_sessions` | Relaciones entre sesiones bloqueadoras y bloqueadas. |
-| `get_vacuum_statistics` | Vacuum, autovacuum y tuplas muertas. |
-| `get_replication_status` | Estado de replicación. |
-| `get_cache_hit_ratio` | Proporción de aciertos de caché. |
+## Catálogo original y contratos propuestos
+
+Se conservan los nombres y el propósito de las veinte herramientas recuperadas del diseño original. Los contratos siguientes son candidatos de Discovery para revisión, no contratos aceptados. Los filtros opcionales usan coincidencia exacta por defecto; cualquier búsqueda por patrón tendrá límites de longitud y escape. No se admiten expresiones SQL del usuario.
+
+### Forma común de respuesta y controles
+
+- Éxito: `{ "status": "ok", "data": ..., "meta": { "observed_at": "RFC3339", "server_version": "...", "truncated": false } }`. Los conteos de estadísticas se etiquetan como acumulados o estimados y, cuando se conozca, incluyen `stats_reset`/antigüedad.
+- Capacidad opcional no disponible: `{ "status": "capability_unavailable", "code": "...", "capability": "...", "message": "...", "remediation": "..." }`. Es una respuesta MCP controlada, no una excepción con SQL del servidor.
+- Error operativo: `{ "status": "error", "code": "...", "message": "...", "retryable": false }`. No incluye DSN, contraseña, SQL, parámetros, direcciones IP ni mensajes crudos del driver.
+- Valores propuestos para empezar pruebas: `limit` predeterminado 20 y máximo 100 cuando aplique; timeout de adquisición del pool 1 s, timeout de sentencia 5 s, concurrencia máxima 4 llamadas DB por proceso y respuesta serializada máxima 64 KiB. La implementación deberá medirlos y ajustarlos con datos sintéticos; exceder respuesta produce truncamiento explícito.
+- Pool acotado, liberación segura de conexiones y cancelación/timeout que no devuelva una conexión ocupada al pool. La lectura se ejecuta en transacción `READ ONLY` cuando aplique, como defensa adicional, nunca como sustituto de permisos mínimos.
+- Errores comunes normalizados: `INVALID_INPUT`, `NOT_FOUND`, `PERMISSION_DENIED`, `CAPABILITY_UNAVAILABLE`, `POOL_TIMEOUT`, `QUERY_TIMEOUT`, `DATABASE_UNAVAILABLE`, `RESULT_LIMIT_EXCEEDED` y `INTERNAL_ERROR`. Los logs van a stderr, son estructurados y redactados; stdout queda reservado para MCP.
+- Un rol dedicado de diagnóstico, nunca superusuario. Perfil mínimo propuesto: `CONNECT` a la base configurada y `pg_read_all_stats` solo cuando una herramienta necesita visibilidad de estadísticas de otras sesiones; no conceder `pg_read_all_data`, `pg_write_all_data`, roles de archivos, ejecución de programas, `pg_signal_backend` ni `pg_monitor` por defecto. `pg_monitor` añade `pg_read_all_settings` y `pg_stat_scan_tables`, por lo que cualquier concesión requiere justificación y prueba. Aun `pg_read_all_stats` expone información operativa sensible: limitar/redactar resultados y documentar ese alcance.
+
+### Contratos herramienta por herramienta
+
+**1. `get_server_info`** — **Entradas:** objeto vacío. **Respuesta:** versión completa, nombre de la base conectada, codificación, inicio del postmaster, estado de conexión y capacidades detectables; lista permitida de valores de configuración no sensibles únicamente. **Permisos mínimos:** rol base con `CONNECT`; no requiere estadísticas globales. **Límites:** una fila y campos permitidos explícitamente; no exponer rutas, direcciones, DSN ni configuración no allowlisted. **Errores:** `DATABASE_UNAVAILABLE`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** una instancia accesible devuelve versión/base/capacidades sin secretos; una base inaccesible devuelve error redactado.
+
+**2. `get_server_health`** — **Entradas:** opcional `include_replication` booleano (predeterminado `false`). **Respuesta:** `status` de consulta/conexión, `read_only_transaction`, versión, uptime y señales disponibles (conexiones/esperas) claramente separadas; no declara salud absoluta. **Permisos mínimos:** rol base; `pg_read_all_stats` solo para conteos de otras sesiones. **Límites:** resumen de una fila, sin chequeos que bloqueen ni escaneos de tablas. **Errores:** `DATABASE_UNAVAILABLE`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** distinguir “conectado y consulta diagnóstica respondió” de “salud no determinada”; no fallar por una señal opcional ausente.
+
+**3. `list_databases`** — **Entradas:** `include_templates` booleano (predeterminado `false`), `limit` y `offset`. **Respuesta:** nombre, conectabilidad, tamaño solo si la función de tamaño está permitida, conexiones y contadores estadísticos visibles; distinguir oculto de cero. **Permisos mínimos:** rol base conectado; `pg_read_all_stats` para estadísticas completas entre sesiones. **Límites:** páginas de hasta 100, solo catálogo/estadísticas. **Errores:** `INVALID_INPUT`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** excluir plantillas por defecto, acotar páginas y no intentar conectarse a otras bases.
+
+**4. `get_database_stats`** — **Entradas:** `database` opcional, que debe ser la base ya configurada en el pool. **Respuesta:** transacciones confirmadas/revertidas, bloques leídos/encontrados, tuplas, conflictos, deadlocks, conexiones y `stats_reset`, todos marcados como acumulados. **Permisos mínimos:** rol base para sus datos; `pg_read_all_stats` para información completa. **Límites:** una fila; rechazar una base distinta a la conexión configurada. **Errores:** `INVALID_INPUT`, `NOT_FOUND`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** los contadores se describen como acumulados desde reset, no como tasa o serie temporal.
+
+**5. `list_schemas`** — **Entradas:** `include_system` booleano (predeterminado `false`), `limit`, `offset`. **Respuesta:** nombre y propietario del esquema según visibilidad permitida. **Permisos mínimos:** rol base conectado. **Límites:** máximo 100 por página; excluir esquemas de sistema por defecto. **Errores:** `INVALID_INPUT`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** solo lista metadatos; no cambia `search_path` ni accede a objetos por nombre dinámico.
+
+**6. `list_tables`** — **Entradas:** `schema` requerido, `include_partitions` booleano (predeterminado `true`), `limit`, `offset`. **Respuesta:** esquema, nombre, tipo de relación y estimaciones disponibles de filas. **Permisos mínimos:** rol base y visibilidad de catálogo. **Límites:** página máxima 100; ninguna lectura/escaneo de las tablas listadas. **Errores:** `INVALID_INPUT`, `NOT_FOUND`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** esquema desconocido produce `NOT_FOUND`; el resultado solo contiene metadatos de catálogo.
+
+**7. `inspect_table`** — **Entradas:** `schema` y `table` requeridos. **Respuesta:** columnas (ordinal, tipo, nullable, default redactado/omitido), claves y restricciones, índices y relaciones declaradas; nunca filas. **Permisos mínimos:** rol base y acceso al catálogo de objetos visibles. **Límites:** una relación, máximo 200 columnas/índices/restricciones agregados; truncamiento explícito. **Errores:** `INVALID_INPUT`, `NOT_FOUND`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** devuelve esquema sin valores de negocio; nombres se parametrizan/comparan mediante catálogo y no se interpolan como SQL.
+
+**8. `get_table_sizes`** — **Entradas:** opcionales `schema`, `table`, `order_by` de una enumeración fija y `limit`. **Respuesta:** bytes estimados/medidos del heap, índices y total por relación, con unidades claras. **Permisos mínimos:** rol base conectado; privilegio adicional solo si el servidor lo requiere en versión probada. **Límites:** máximo 100 relaciones; llamadas de tamaño solo por relación encontrada, sin escaneo de filas. **Errores:** `INVALID_INPUT`, `NOT_FOUND`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** usar funciones de catálogo/tamaño; no presentar tamaño como conteo de filas ni recorrer tablas.
+
+**9. `get_table_statistics`** — **Entradas:** opcionales `schema`, `table`, `limit`. **Respuesta:** `seq_scan`, `seq_tup_read`, `idx_scan`, inserciones/actualizaciones/borrados, tuplas vivas/muertas estimadas, `last_vacuum`, `last_autovacuum`, `last_analyze`, `last_autoanalyze` y reset/antigüedad disponibles. **Permisos mínimos:** rol base; `pg_read_all_stats` para estadísticas completas de todos los propietarios. **Límites:** máximo 100 relaciones, solo `pg_stat_user_tables`; no análisis de tablas. **Errores:** `INVALID_INPUT`, `NOT_FOUND`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** identificar contadores acumulados y estimaciones, sin convertirlos en actividad cronológica.
+
+**10. `get_index_statistics`** — **Entradas:** filtros opcionales `schema`, `table`, `index`, `limit`. **Respuesta:** `idx_scan`, `idx_tup_read`, `idx_tup_fetch`, tamaño, unicidad, validez y vínculo a constraint cuando pueda determinarse. **Permisos mínimos:** rol base; `pg_read_all_stats` para estadísticas completas. **Límites:** máximo 100 índices; catálogo y `pg_stat_user_indexes`, sin escaneo de tabla. **Errores:** `INVALID_INPUT`, `NOT_FOUND`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** marcar métricas como acumuladas desde el reset y no filtrar índices protegidos/únicos en ningún análisis posterior.
+
+**11. `get_unused_indexes`** — **Entradas:** `schema` opcional, `min_table_size_bytes` (predeterminado propuesto 0), `min_stats_age_seconds` requerido con mínimo propuesto 86 400, `limit`. **Respuesta:** candidatos con `idx_scan`, tamaño, antigüedad del reset y banderas `is_unique`, `backs_constraint`, `is_valid`; `recommendation` siempre indica revisión manual. **Permisos mínimos:** rol base; `pg_read_all_stats` para cobertura completa. **Límites:** máximo 100; excluir por defecto únicos y soporte de constraints de la lista de candidatos; no descartar ni recomendar borrar índices. Si no se puede determinar una antigüedad suficiente, responder `observation_window_insufficient`. **Errores:** `INVALID_INPUT`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** cero escaneos solo significa “sin uso observado desde el reset”; no afirmar que un índice deba eliminarse.
+
+**12. `get_sequential_scans`** — **Entradas:** opcionales `schema`, umbrales `min_seq_scan`/`min_seq_tup_read`, `limit`. **Respuesta:** tabla, escaneos secuenciales, tuplas leídas y estimadas vivas, fecha/reset disponibles; no calcula “malo” sin contexto. **Permisos mínimos:** rol base; `pg_read_all_stats` para todas las estadísticas visibles. **Límites:** máximo 100 desde vistas estadísticas; sin ejecución de escaneos. **Errores:** `INVALID_INPUT`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** salida expresa acumulación/estimación y no presenta los escaneos secuenciales como defecto por sí mismos.
+
+**13. `get_slow_queries`** — **Entradas:** `min_mean_exec_time_ms` requerido (rango candidato 1–600 000), `limit`, `database` opcional restringida a la conectada. **Respuesta:** `queryid`, llamadas, tiempo total/media/máxima y filas agregadas; texto SQL, literales, usuario e IP omitidos. **Permisos mínimos:** `pg_read_all_stats` y acceso de lectura a la vista de `pg_stat_statements`, además del rol base. **Límites:** top 100; métricas agregadas desde reset; sin historial cronológico ni consulta arbitraria. **Errores:** `INVALID_INPUT`, `CAPABILITY_UNAVAILABLE`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** clasificar por umbral/media de estadísticas agregadas y nunca devolver el texto de consulta.
+
+**14. `get_query_statistics`** — **Entradas:** orden de una enumeración fija (`total_exec_time`, `mean_exec_time`, `calls`), `limit`, umbral opcional de llamadas. **Respuesta:** `queryid`, llamadas, tiempos agregado/media/máximo, filas y bloques si la versión los expone. **Permisos mínimos:** igual que `get_slow_queries`. **Límites:** top 100; campos opcionales versionados, sin texto SQL, sin filtros SQL libres. **Errores:** `INVALID_INPUT`, `CAPABILITY_UNAVAILABLE`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** aclarar acumulación desde reset; no describir resultados como historial o tendencia temporal.
+
+**15. `get_active_connections`** — **Entradas:** filtros enumerados `state` y `database` opcionales, `limit`. **Respuesta:** estado, antigüedad, transacción activa, espera y duración; por defecto excluir el texto de consulta, usuario/IP redactados y sesiones propias identificadas sin datos sensibles. **Permisos mínimos:** `pg_read_all_stats` para sesiones ajenas; con rol base, solo campos autorizados/propios. **Límites:** máximo 100; una consulta a `pg_stat_activity`, sin terminar conexiones. **Errores:** `INVALID_INPUT`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** nunca revelar SQL/credenciales ni ofrecer acciones de cancelación; indicar visibilidad parcial por permisos.
+
+**16. `get_long_running_transactions`** — **Entradas:** `min_duration_seconds` (rango candidato 1–604 800), `limit`, `database` opcional. **Respuesta:** PID opaco o identificador de sesión efímero, edad de transacción/consulta, estado y espera; usuario/IP y SQL omitidos. **Permisos mínimos:** `pg_read_all_stats` para sesiones ajenas; rol base para su propia sesión. **Límites:** máximo 100; filtrar dentro de `pg_stat_activity`; ninguna cancelación/terminación. **Errores:** `INVALID_INPUT`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** umbral acotado, timestamps normalizados, resultado sin texto de consulta ni identidad sensible.
+
+**17. `get_blocking_sessions`** — **Entradas:** opcionales `database`, `limit`. **Respuesta:** pares bloqueada/bloqueadora, edades, tipo de espera y estado; PID efímero, sin SQL/usuario/IP. **Permisos mínimos:** `pg_read_all_stats` para sesiones ajenas y uso de `pg_blocking_pids` disponible en las versiones objetivo; rol base en su alcance propio. **Límites:** máximo 100 pares; `pg_locks`/`pg_stat_activity` solamente, sin adquirir locks adicionales ni cancelar. **Errores:** `INVALID_INPUT`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`, `CAPABILITY_UNAVAILABLE` si la función no está disponible en una versión candidata. **Aceptación:** informar relación observada en el instante de muestreo; no inferir causalidad persistente ni actuar sobre sesiones.
+
+**18. `get_vacuum_statistics`** — **Entradas:** filtros opcionales `schema`, `table`, `limit`. **Respuesta:** contadores vacuum/autovacuum, analyze/autoanalyze, última ejecución, tuplas muertas estimadas y `stats_reset`/antigüedad disponibles. **Permisos mínimos:** rol base; `pg_read_all_stats` para estadísticas completas. **Límites:** máximo 100 desde estadísticas; sin ejecutar `VACUUM`, `ANALYZE` o escaneos. **Errores:** `INVALID_INPUT`, `NOT_FOUND`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** declarar que no se ejecuta mantenimiento; métricas estimadas/acumuladas identificadas.
+
+**19. `get_replication_status`** — **Entradas:** `include_slot_metadata` booleano (predeterminado `false`), `limit`. **Respuesta:** primario/standby detectable, estado y retraso de WAL, estado/sync/lag por réplica y slots si se solicitan y están disponibles. **Permisos mínimos:** `pg_read_all_stats` para sesiones de replicación; consultas de catálogo/funciones fijas. **Límites:** máximo 100 réplicas/slots; no mostrar host/IP, nombres sensibles o credenciales; si la instancia no participa en replicación, devolver `not_configured`. **Errores:** `INVALID_INPUT`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`, `CAPABILITY_UNAVAILABLE`. **Aceptación:** separar “sin replicación configurada” de “sin permisos/no disponible” y no afirmar retraso cero si faltan datos.
+
+**20. `get_cache_hit_ratio`** — **Entradas:** opcional `database`, limitado a la base conectada. **Respuesta:** `blks_hit`, `blks_read`, ratio calculado y denominador, `stats_reset`/antigüedad; representar denominador cero como `null` con razón. **Permisos mínimos:** rol base; `pg_read_all_stats` para cobertura completa. **Límites:** una fila; calcular solo con `pg_stat_database`, sin muestreo de tablas. **Errores:** `INVALID_INPUT`, `PERMISSION_DENIED`, `QUERY_TIMEOUT`. **Aceptación:** no dividir por cero ni usar ratio aislado como diagnóstico definitivo; dejar explícito que el contador es acumulado.
+
+### `pg_stat_statements`: ausencia y permisos
+
+`get_slow_queries` y `get_query_statistics` dependen de `pg_stat_statements`. Antes de consultar, detectar la extensión en la base conectada y tratar los errores de capacidad/permisos por separado. Si no está instalada, devolver `capability_unavailable` con `code: PG_STAT_STATEMENTS_NOT_INSTALLED`, `capability: pg_stat_statements`, `data: null` y remediación: solicitar al administrador evaluar instalación, `shared_preload_libraries` y reinicio requerido. Si aparece instalada pero la vista no existe/no está cargada, devolver `PG_STAT_STATEMENTS_NOT_LOADED`; si el acceso devuelve permiso insuficiente, `PG_STAT_STATEMENTS_PERMISSION_DENIED`; si la versión no ofrece las columnas requeridas, `PG_STAT_STATEMENTS_UNSUPPORTED_VERSION`. No reintentar con superusuario, no ejecutar DDL ni cambiar configuración. No retornar SQLSTATE crudo, nombres de rol, SQL ni detalles del servidor. La herramienta MCP termina de forma controlada y las demás 18 herramientas continúan disponibles.
+
+Los resultados de `pg_stat_statements` son estadísticas agregadas por identificador de consulta desde el reset; no son historial de ejecuciones ni una serie cronológica. La muestra omite texto SQL y literales aunque el rol pueda leerlos.
 
 ## Arquitectura candidata
 
-El cliente MCP inicia un proceso stdio local. Un registro explícito asigna cada herramienta a un esquema de entrada y a una consulta fija. La capa PostgreSQL usa una conexión configurada por el operador y un pool limitado. Cada llamada aplica un plazo acotado, límite de resultados y traducción de errores. El servidor reserva stdout para el protocolo y usa stderr para diagnósticos redactados. El cierre del proceso libera el pool.
+El cliente MCP inicia un proceso local stdio. Cada herramienta se registra explícitamente con esquema Zod de entrada, consulta SQL fija parametrizada, clasificador de permiso/capacidad y límite de salida. Una capa de servicio gestiona el pool PostgreSQL acotado, timeouts, transacciones read-only y cierre. stdout queda reservado al protocolo MCP; logs redactados van a stderr.
 
-| Decisión propuesta | Justificación y validación requerida |
+| Decisión candidata | Motivo y condición de validación |
 | --- | --- |
-| Node.js 24, TypeScript estricto y ESM | Probar compilación y arranque stdio con una versión fijada del SDK MCP. La interfaz documentada para v2 se evaluará con el cliente de referencia antes de aprobarla. |
-| `pg` y Zod | Vincular valores por parámetros y validar rangos de entrada. Las consultas y nombres de objetos controlados por el servidor se mantienen fijos. Verificar cancelación en el servidor antes de devolver al pool una conexión ocupada. |
-| Rol dedicado, sin privilegios de escritura | Probar primero con el rol base. Obtener evidencia por consulta antes de considerar `pg_read_all_stats`. El rol más amplio `pg_monitor` requiere justificación. Excluir `pg_read_all_data`, credenciales de superusuario y texto de consultas del resultado inicial. |
-| Límites de concurrencia, tiempo, filas y bytes | El límite de filas protege la salida, pero una agregación u ordenamiento puede recorrer muchas filas. Medir en pruebas representativas y comprobar plazos tanto en la cola del pool como en PostgreSQL. |
-| Extensión opcional | Si `pg_stat_statements` falta o es inaccesible, devolver un estado de capacidad explícito. Su configuración y reinicio pertenecen al operador. |
-| PostgreSQL 16, 17 y 18 como matriz candidata | Usar instancias de prueba y datos sintéticos. Registrar versión exacta, arquitectura y resultados antes de declarar compatibilidad. |
+| Node.js 24 LTS, TypeScript strict, ESM | Fijar runtime y compilar/arrancar el servidor stdio en el entorno local. |
+| SDK MCP TypeScript v2 estable; servidor stdio mediante paquete oficial `@modelcontextprotocol/server` | La documentación actual separa v2 de la línea v1 de mantenimiento. Verificar APIs, Zod v4, descubrimiento de 20 herramientas y cliente de referencia antes de fijar dependencias. |
+| `pg` + Zod | Vincular parámetros y validar rangos; probar cancelación, timeout y liberación segura del pool. |
+| Vitest | Pruebas unitarias y de integración reproducibles con versión compatible con Node 24. |
+| Rol dedicado con permisos escalonados | Probar rol base; añadir `pg_read_all_stats` solo para observabilidad global; no conceder `pg_monitor` de forma automática. El permiso amplía la visibilidad de actividad y estadísticas. |
+| PostgreSQL 18 para demo inicial; 16/17/18 como matriz de verificación candidata | Probar cada versión antes de anunciar soporte. No inferir compatibilidad por pertenecer a versiones upstream mantenidas. |
+| Docker Compose con imagen oficial PostgreSQL | Puerto de host solo en loopback, healthcheck y datos sintéticos. La imagen publica amd64 y arm64; aún requiere ejecución real en las arquitecturas objetivo. |
 
-Fuentes oficiales consultadas para los contratos de [stdio](https://ts.sdk.modelcontextprotocol.io/v2/serving/stdio), [estadísticas de PostgreSQL](https://www.postgresql.org/docs/18/monitoring-stats.html) y [pg_stat_statements](https://www.postgresql.org/docs/18/pgstatstatements.html).
+Fuentes técnicas primarias: [SDK MCP v2](https://ts.sdk.modelcontextprotocol.io/v2/), [línea v1 y mantenimiento](https://ts.sdk.modelcontextprotocol.io/index.html), [Node.js release schedule](https://nodejs.org/en/about/previous-releases), [pg SSL](https://node-postgres.com/features/ssl), [roles predefinidos PostgreSQL](https://www.postgresql.org/docs/18/predefined-roles.html), [estadísticas de PostgreSQL](https://www.postgresql.org/docs/18/monitoring-stats.html), [pg_stat_statements](https://www.postgresql.org/docs/18/pgstatstatements.html), [imagen oficial postgres](https://hub.docker.com/_/postgres).
 
-## Criterios propuestos para Sprint 001
+## Riesgos y límites de seguridad
 
-| ID | Resultado requerido | Evidencia esperada |
+- `pg_read_all_stats` puede revelar actividad y texto de consulta a nivel de PostgreSQL. La aplicación omitirá texto SQL, usuarios e IP en su contrato inicial, pero la concesión sigue ampliando visibilidad del rol.
+- Las transacciones `READ ONLY` no sustituyen los permisos. El servidor no promete que una herramienta de catálogo sea segura por el mero hecho de ser de lectura; todas las consultas se revisarán por costo, privacidad y superficie de acceso.
+- Timeout, límite de filas y concurrencia no garantizan costo acotado si un plan agrega u ordena muchos registros. Medir consultas bajo datos sintéticos y documentar el costo residual.
+- Las métricas estadísticas pueden reiniciarse, ser acumuladas, parciales o estimadas. Ninguna herramienta presentará contadores como historial temporal.
+- Un `idx_scan = 0` no prueba que un índice pueda borrarse. Constraints, unicidad, replicación, reset de estadísticas y período observado deben preservarse en cualquier evaluación.
+- TLS remoto debe validar certificados y hostname. No se deshabilita `rejectUnauthorized`; los secretos se suministran fuera del repositorio y jamás se muestran en logs.
+- Los límites de timeout, filas y bytes de este documento son valores iniciales propuestos; requieren validación empírica y aprobación antes de formar parte del contrato publicado.
+
+## Criterios candidatos de aceptación
+
+| ID | Resultado requerido | Evidencia necesaria |
 | --- | --- | --- |
-| AC-S001-01 | Registrar las 20 herramientas originales y conservar sus contratos. | Catálogo aprobado, resultado de `tools/list` y comparación completa. |
-| AC-S001-02 | Ejecutar cada herramienta contra PostgreSQL real de prueba con el rol mínimo documentado. | Matriz por herramienta, versión probada, permisos, resultado y código de salida. |
-| AC-S001-03 | Mantener lectura, límites y errores controlados ante entradas inválidas, espera, exceso de salida y extensión o permisos ausentes. | Pruebas unitarias y de integración, incluyendo recuperación del pool tras cancelar. |
-| AC-S001-04 | Iniciar mediante stdio y poder reproducir una demo local con datos sintéticos. | Compilación, arranque, intercambio MCP y procedimiento reproducido. |
+| AC-S000-01 | Mantener los veinte nombres exactos y revisar cada contrato de entrada/respuesta/permisos/límites/errores/aceptación. | Revisión del Product Owner; comparación de nombres y contratos. |
+| AC-S000-02 | Aprobar arquitectura, seguridad y matriz candidata de PostgreSQL. | Decisiones registradas; pruebas por versión antes de declarar soporte. |
+| AC-S000-03 | Precisar el estado controlado de `pg_stat_statements` cuando falte, no esté cargada, sea inaccesible o incompatible. | Casos de aceptación separados y mensajes redactados. |
+| AC-S000-04 | Mantener cero gasto adicional, no conectar a producción y no incluir credenciales. | Revisión de alcance/configuración/evidencias. |
 
-La revisión de arquitectura debe validar el riesgo propuesto, confirmar los contratos del catálogo recuperado y aprobar o ajustar el stack y la matriz de pruebas. Los resultados de un gate de Discovery se aplican al trabajo documental. Sprint 001 requiere su evaluación de implementación y autorización correspondientes.
+La aceptación de Discovery pertenece al Product Owner; este documento no la aprueba en su nombre. Sprint 001, implementación, Docker, pruebas y soporte de versiones siguen pendientes de aprobación explícita.
 
-## Uso de SpecForge
+## Uso de SpecForge y continuidad
 
-Revisión `c2cb5fe63118ba3288159cb62acf6571e6b9a23d` y política DC-046 con SHA-256 `2f59fe24563a0bec06b7d4a264c74a97a8fca8ad1333e4704be27b9dd60add60`. El catálogo validado ofrece plantillas Python, React/Vite y un starter web externo. El servidor MCP stdio en TypeScript carece de generador compatible en esa revisión. Discovery usa entradas declarativas del proyecto y el CLI canónico. Bootstrap Apply queda pendiente de un mecanismo compatible.
+SpecForge `0.1.0` instalado desde el commit `c2cb5fe63118ba3288159cb62acf6571e6b9a23d`; política DC-046 SHA-256 `2f59fe24563a0bec06b7d4a264c74a97a8fca8ad1333e4704be27b9dd60add60`. El generador Bootstrap disponible no crea un servidor MCP stdio TypeScript; Bootstrap Apply queda fuera de este cambio de especificación.
 
-Desde la rama de Discovery y con ese CLI instalado, ejecutar `specforge discover --input .specforge/discovery.json --profile .specforge/readiness-discovery.json --json`, `specforge manifest validate --input .specforge/manifest.json --json`, y para cada gate G0, G1 y G2 ejecutar `specforge readiness evaluate --gate G0 --profile .specforge/readiness-discovery.json --discovery .specforge/discovery.json --manifest .specforge/manifest.json --json` cambiando el gate. Recuperar continuidad con `specforge restore --json` y `specforge context-audit --json`.
+La validación documentada de Discovery se ejecutó con `specforge discover`, `specforge manifest validate` y readiness G0/G1/G2 sobre los artefactos vigentes; los resultados anteriores pertenecen a esa revisión y no equivalen a aceptación del PO. Contexto vigente antes de esta revisión: checkpoint `chk-50d8da73478a`, handoff `hof-c975f164fd9d`, rama `codex/sprint-000-discovery-architecture`. Registrar un checkpoint y handoff nuevos después de validar este documento. Sprint 001 continúa pendiente de aprobación.
