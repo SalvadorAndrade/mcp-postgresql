@@ -46,7 +46,7 @@
   "open_questions": [
     {
       "field": "catalogo",
-      "question": "¿Dónde está la especificación canónica de las 20 herramientas? Es necesaria antes de implementar.",
+      "question": "¿Qué esquemas de entrada y salida se aprueban para las 20 herramientas recuperadas en docs/sprint-000.md?",
       "blocking": false
     },
     {

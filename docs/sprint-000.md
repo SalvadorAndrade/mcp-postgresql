@@ -4,7 +4,32 @@
 
 ## Propósito y alcance
 
-MCP PostgreSQL ayudará a desarrolladores y operadores a diagnosticar instancias autorizadas mediante consultas predefinidas de solo lectura. El informe de transferencia conserva el compromiso de 20 herramientas y omite sus nombres y contratos. El catálogo exacto es un insumo de aceptación pendiente. Debe recuperarse antes de planificar las 20 tareas de implementación.
+MCP PostgreSQL ayudará a desarrolladores y operadores a diagnosticar instancias autorizadas mediante consultas predefinidas de solo lectura. La propuesta original define las siguientes 20 herramientas. Los nombres y propósitos se recuperaron de la conversación de diseño previa a la transferencia. Los esquemas de entradas y salidas se deben concretar durante la especificación de Sprint 001.
+
+## Catálogo recuperado
+
+| Herramienta | Propósito |
+| --- | --- |
+| `get_server_info` | Versión y configuración del servidor. |
+| `get_server_health` | Indicadores de salud. |
+| `list_databases` | Bases de datos visibles. |
+| `get_database_stats` | Estadísticas de base de datos. |
+| `list_schemas` | Esquemas visibles. |
+| `list_tables` | Tablas visibles. |
+| `inspect_table` | Columnas, tipos y restricciones. |
+| `get_table_sizes` | Tamaños de almacenamiento. |
+| `get_table_statistics` | Actividad y estadísticas de tablas. |
+| `get_index_statistics` | Uso y estadísticas de índices. |
+| `get_unused_indexes` | Índices sin uso observado en el período estadístico. |
+| `get_sequential_scans` | Estadísticas de escaneos secuenciales. |
+| `get_slow_queries` | Identificadores y métricas agregadas de consultas lentas. |
+| `get_query_statistics` | Estadísticas agregadas de consultas. |
+| `get_active_connections` | Actividad de conexiones. |
+| `get_long_running_transactions` | Transacciones de larga duración. |
+| `get_blocking_sessions` | Relaciones entre sesiones bloqueadoras y bloqueadas. |
+| `get_vacuum_statistics` | Vacuum, autovacuum y tuplas muertas. |
+| `get_replication_status` | Estado de replicación. |
+| `get_cache_hit_ratio` | Proporción de aciertos de caché. |
 
 ## Arquitectura candidata
 
@@ -30,7 +55,7 @@ Fuentes oficiales consultadas para los contratos de [stdio](https://ts.sdk.model
 | AC-S001-03 | Mantener lectura, límites y errores controlados ante entradas inválidas, espera, exceso de salida y extensión o permisos ausentes. | Pruebas unitarias y de integración, incluyendo recuperación del pool tras cancelar. |
 | AC-S001-04 | Iniciar mediante stdio y poder reproducir una demo local con datos sintéticos. | Compilación, arranque, intercambio MCP y procedimiento reproducido. |
 
-La revisión de arquitectura debe validar el riesgo propuesto, recuperar el catálogo original de 20 herramientas y aprobar o ajustar el stack y la matriz de pruebas. Los resultados de un gate de Discovery se aplican al trabajo documental. Sprint 001 requiere su evaluación de implementación y autorización correspondientes.
+La revisión de arquitectura debe validar el riesgo propuesto, confirmar los contratos del catálogo recuperado y aprobar o ajustar el stack y la matriz de pruebas. Los resultados de un gate de Discovery se aplican al trabajo documental. Sprint 001 requiere su evaluación de implementación y autorización correspondientes.
 
 ## Uso de SpecForge
 
