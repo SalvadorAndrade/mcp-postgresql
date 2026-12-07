@@ -69,8 +69,9 @@ export const sessionTools = {
         SELECT 'slot', NULL, NULL, NULL, slot_type, active FROM pg_replication_slots WHERE $1::boolean
         ) replication ORDER BY kind, state, sync_state, wal_bytes_pending, slot_type, active LIMIT $2`,
       [input.include_slot_metadata], input.limit);
+      const hasActiveStream = result.data.some(({ kind }) => kind === 'sender' || kind === 'receiver');
       return { ...result, data: [{
-        ...server, topology: result.data.length ? 'observed' : 'no_active_streams',
+        ...server, topology: hasActiveStream ? 'observed' : 'no_active_streams',
       }, ...result.data], visibility: 'expanded' };
     }),
 };
