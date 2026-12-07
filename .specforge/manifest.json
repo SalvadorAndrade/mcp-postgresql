@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "specforge": {
+    "version": "0.1.0",
+    "source_commit": "c2cb5fe63118ba3288159cb62acf6571e6b9a23d"
+  },
+  "project": {
+    "id": "mcp-postgresql",
+    "name": "MCP PostgreSQL",
+    "type": "cli",
+    "maturity": "prototype",
+    "risk_classification": "moderate",
+    "visibility": "public",
+    "objective": "Diagnosticar PostgreSQL mediante un servidor MCP de solo lectura.",
+    "slug": "mcp-postgresql",
+    "state": "discovering"
+  },
+  "stack": {
+    "status": "proposed",
+    "language": "TypeScript",
+    "database": "PostgreSQL"
+  },
+  "deployment": {
+    "status": "undecided"
+  },
+  "starter": {
+    "status": "undecided"
+  },
+  "agents": {
+    "implementer": {
+      "role": "implementer",
+      "provider": "codex"
+    },
+    "architect": {
+      "role": "architect",
+      "provider": "chatgpt"
+    },
+    "reviewer": {
+      "role": "reviewer",
+      "provider": "chatgpt"
+    }
+  },
+  "budgets": {
+    "cicd": {
+      "additional_monthly_usd": 0
+    },
+    "ai": {
+      "additional_monthly_usd": 0
+    }
+  },
+  "context": {
+    "source": "git",
+    "remote_optional": true
+  },
+  "skills": [],
+  "mcp": [],
+  "readiness_profile": "mcp-postgresql-discovery-v1",
+  "documentation": {
+    "product": "docs/sprint-000.md",
+    "architecture": "docs/sprint-000.md",
+    "acceptance": "docs/sprint-000.md",
+    "operations": "docs/sprint-000.md"
+  }
+}
