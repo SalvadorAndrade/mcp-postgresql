@@ -4,19 +4,19 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-ef5b5832ce18` (schema 1.0).
-- Created (UTC): `2026-12-07T06:53:51Z`.
+- Checkpoint: `chk-7b07e553c2c9` (schema 1.0).
+- Created (UTC): `2026-12-07T06:58:59Z`.
 - Project: `mcp-postgresql`; repository: `https://github.com/SalvadorAndrade/mcp-postgresql.git`.
-- Branch: `codex/sprint-000-discovery-architecture`; context commit: `f337be8fc32b3f71bad22624942257390188a857`.
+- Branch: `codex/sprint-000-discovery-architecture`; context commit: `b27175a525603afe6fd89f90b5f293df7c109053`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `s000-contract-corrections-2026-12-07`; role: `architect`.
+- Session: `sprint-000-contract-review`; role: `reviewer`.
 - Sprint/task: `S000` / `S000-02`.
-- Objective: Corregir semántica de tres grupos de contratos de Sprint 000, fijar valores iniciales de límites y persistir continuidad verificable.
+- Objective: Verificar y completar los ajustes documentales de Sprint 000.
 
 ## Authorized scope and references
 
@@ -28,15 +28,14 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Evidence
 
-- [passed/command] Ejecutado: fetch y pull --ff-only al inicio; rama autorizada estaba limpia y sincronizada en 6e6758d antes de las correcciones.
-- [passed/review] Verificado: PR #1 continúa Draft en codex/sprint-000-discovery-architecture.
-- [passed/command] Ejecutado: Discovery COMPLETE, manifest VALID y gates G0, G1 y G2 READY para la actividad de Discovery; no otorgan aceptación ni autorización de Sprint 001. (`.specforge/readiness-discovery.json`)
-- [passed/command] Ejecutado: auditoría documental confirma 20 nombres originales en orden, seis campos en cada contrato y los cuatro límites iniciales para pruebas. (`docs/sprint-000.md`)
-- [passed/command] Ejecutado: git diff --check sin errores antes del commit f337be8. (`docs/sprint-000.md`)
+- [passed/review] Verificados los 20 nombres y el orden, ventana por índice desconocida y límites iniciales para pruebas. (`docs/sprint-000.md`)
+- [passed/command] G0 READY para Discovery. b0e3705a407bf7752bd89a24b461f1af8973f85d49ef974928ab8c0dd7bff0fc. (`.specforge/readiness-discovery.json`)
+- [passed/command] G1 READY para Discovery. e9565049297787a68cca04dc3fa3b5d8a0ef300f63e6711520e475552d8de453. (`.specforge/readiness-discovery.json`)
+- [passed/command] G2 READY para Discovery. 34f4b7c739f77674b1927822e59ae6c346f57e409b8a5718c5e69f14cef65fb5. (`.specforge/readiness-discovery.json`)
 
 ## Changes and unpersisted information
 
-- `docs/sprint-000.md` — Corrige alcance de reset/ventana en métricas por tabla e índice, evita presentar cero escaneos como período verificable, aclara tamaños reportados en bytes y registra espera de pool 1 s, sentencia 5 s, concurrencia 4 y respuesta 64 KiB como valores iniciales de prueba.
+- `docs/sprint-000.md` — Alcance por base, permiso opcional y salida con visibilidad parcial.
 
 ## Blockers and pending work
 

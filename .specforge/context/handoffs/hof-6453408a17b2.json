@@ -1,0 +1,67 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Corregir contratos documentales de Sprint 000 y conservar las 20 herramientas"
+  ],
+  "blockers": [],
+  "completed": [
+    "Ajustes de contratos verificados y publicados en la rama de Discovery."
+  ],
+  "constraints": [
+    "PR #1 permanece Draft",
+    "Sprint 001 no inicia antes de autorización del PO",
+    "Sin merge, release, despliegue, gasto adicional ni conexión a producción"
+  ],
+  "created_at": "2026-12-07T06:58:59Z",
+  "evidence": [
+    {
+      "reference": "docs/sprint-000.md",
+      "summary": "Verificados los 20 nombres y el orden, ventana por índice desconocida y límites iniciales para pruebas."
+    },
+    {
+      "reference": ".specforge/readiness-discovery.json",
+      "summary": "G0 READY para Discovery. b0e3705a407bf7752bd89a24b461f1af8973f85d49ef974928ab8c0dd7bff0fc."
+    },
+    {
+      "reference": ".specforge/readiness-discovery.json",
+      "summary": "G1 READY para Discovery. e9565049297787a68cca04dc3fa3b5d8a0ef300f63e6711520e475552d8de453."
+    },
+    {
+      "reference": ".specforge/readiness-discovery.json",
+      "summary": "G2 READY para Discovery. 34f4b7c739f77674b1927822e59ae6c346f57e409b8a5718c5e69f14cef65fb5."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-000-discovery-architecture",
+    "context_commit": "b27175a525603afe6fd89f90b5f293df7c109053"
+  },
+  "handoff_id": "hof-6453408a17b2",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "7a71ded93d3c847760e3399959c51a7988552c391f96327d90d7a771b653acbd"
+  },
+  "next_action": "El Product Owner revisa los contratos corregidos y decide separadamente si autoriza Sprint 001.",
+  "pending": [
+    "Revisión del Product Owner sobre los contratos corregidos",
+    "Autorización explícita separada de Sprint 001"
+  ],
+  "project": {
+    "id": "mcp-postgresql",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-postgresql.git"
+  },
+  "recipient": {
+    "logical_id": "SalvadorAndrade",
+    "role": "product_owner"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-000-contract-review",
+    "role": "architect"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-7b07e553c2c9",
+    "sha256": "509984f44ab2ee8de9940bea8ddc3a08f9b1458bea6219c9bcff86082640ea08"
+  },
+  "task": "Revisar las correcciones de contrato de Sprint 000"
+}
