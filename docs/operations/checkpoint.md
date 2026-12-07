@@ -1,58 +1,56 @@
-# Checkpoint — S000 context persisted
+# Checkpoint — S001 context persisted
 
 This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-7b07e553c2c9` (schema 1.0).
-- Created (UTC): `2026-12-07T06:58:59Z`.
+- Checkpoint: `chk-6d9644b68ccd` (schema 1.0).
+- Created (UTC): `2026-12-07T07:18:30Z`.
 - Project: `mcp-postgresql`; repository: `https://github.com/SalvadorAndrade/mcp-postgresql.git`.
-- Branch: `codex/sprint-000-discovery-architecture`; context commit: `b27175a525603afe6fd89f90b5f293df7c109053`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `ddcdabee10d0181de87addd8c53ec418437642fc`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-000-contract-review`; role: `reviewer`.
-- Sprint/task: `S000` / `S000-02`.
-- Objective: Verificar y completar los ajustes documentales de Sprint 000.
+- Session: `sprint-001-implementation`; role: `implementer`.
+- Sprint/task: `S001` / `unspecified`.
+- Objective: Preservar implementación, resultados reproducibles y pendientes para la revisión.
 
 ## Authorized scope and references
 
-- Corregir contratos documentales de Sprint 000 y conservar las 20 herramientas
-- Actualizar checkpoint y handoff con SpecForge
-- Commit y push en codex/sprint-000-discovery-architecture; mantener PR #1 Draft
+- Implementar y validar los 20 diagnósticos de solo lectura autorizados para Sprint 001.
+- Publicar la rama de implementación y abrir un PR en borrador.
 - Decisions: (none recorded).
-- Acceptance: (none recorded).
+- Acceptance: AC-101, AC-102, AC-103, AC-104.
 
 ## Evidence
 
-- [passed/review] Verificados los 20 nombres y el orden, ventana por índice desconocida y límites iniciales para pruebas. (`docs/sprint-000.md`)
-- [passed/command] G0 READY para Discovery. b0e3705a407bf7752bd89a24b461f1af8973f85d49ef974928ab8c0dd7bff0fc. (`.specforge/readiness-discovery.json`)
-- [passed/command] G1 READY para Discovery. e9565049297787a68cca04dc3fa3b5d8a0ef300f63e6711520e475552d8de453. (`.specforge/readiness-discovery.json`)
-- [passed/command] G2 READY para Discovery. 34f4b7c739f77674b1927822e59ae6c346f57e409b8a5718c5e69f14cef65fb5. (`.specforge/readiness-discovery.json`)
+- [passed/test] 8 pruebas unitarias aprobadas con Node.js 24.22.3. (`tests/unit.test.ts`)
+- [passed/test] 26 pruebas stdio aprobadas en cada una de PostgreSQL 16.16, 17.12 y 18.7 sobre Linux x86-64. (`tests/postgresql.test.ts`)
+- [passed/command] npm run build y git diff --check aprobados. (`package.json`)
+- [pending/test] Docker Compose, ARM64 y réplica activa pendientes de prueba. (`compose.yaml`)
 
 ## Changes and unpersisted information
 
-- `docs/sprint-000.md` — Alcance por base, permiso opcional y salida con visibilidad parcial.
+- `src/server.ts` — Servidor stdio con las 20 herramientas de solo lectura.
+- `docs/sprint-001.md` — Matriz de aceptación y evidencia por versión.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Revisar y aceptar o solicitar cambios a los contratos/arquitectura de Sprint 000. (owner: product_owner; phase: Sprint 000 review)
-- Autorizar Sprint 001 por separado; no se inició implementación. (owner: product_owner; phase: Sprint 001 authorization)
+- Revisión y aceptación de Sprint 001. (owner: product_owner; phase: Sprint 001 review)
+- Validar Docker Compose, ARM64 y una topología de réplica activa. (owner: reviewer; phase: Validation)
 
 ## Constraints
 
-- PR #1 permanece Draft.
-- No iniciar Sprint 001 antes de autorización del Product Owner.
-- Sin merge, release, despliegue, gasto adicional ni conexión a producción.
-- Valores de timeout/concurrencia/salida son iniciales de prueba y no están validados para producción.
+- PostgreSQL de prueba local con datos sintéticos. Sin producción ni cambios de infraestructura externa.
+- El cierre y la publicación de una release dependen de la revisión del Product Owner.
 
 ## Next action
 
-El Product Owner revisa los contratos corregidos; Sprint 001 queda pendiente de autorización explícita.
+Revisar el PR de Sprint 001, la evidencia por versión y los pendientes de Docker, ARM64 y réplica activa.
 
 ## Integrity and recovery
 

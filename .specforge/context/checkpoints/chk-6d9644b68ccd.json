@@ -1,0 +1,137 @@
+{
+  "acceptance_refs": [
+    "AC-101",
+    "AC-102",
+    "AC-103",
+    "AC-104"
+  ],
+  "authorized_scope": [
+    "Implementar y validar los 20 diagnósticos de solo lectura autorizados para Sprint 001.",
+    "Publicar la rama de implementación y abrir un PR en borrador."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/server.ts",
+      "summary": "Servidor stdio con las 20 herramientas de solo lectura."
+    },
+    {
+      "path": "docs/sprint-001.md",
+      "summary": "Matriz de aceptación y evidencia por versión."
+    }
+  ],
+  "checkpoint_id": "chk-6d9644b68ccd",
+  "constraints": [
+    "PostgreSQL de prueba local con datos sintéticos. Sin producción ni cambios de infraestructura externa.",
+    "El cierre y la publicación de una release dependen de la revisión del Product Owner."
+  ],
+  "created_at": "2026-12-07T07:18:30Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "tests/unit.test.ts",
+      "result": "passed",
+      "summary": "8 pruebas unitarias aprobadas con Node.js 24.22.3."
+    },
+    {
+      "kind": "test",
+      "path": "tests/postgresql.test.ts",
+      "result": "passed",
+      "summary": "26 pruebas stdio aprobadas en cada una de PostgreSQL 16.16, 17.12 y 18.7 sobre Linux x86-64."
+    },
+    {
+      "kind": "command",
+      "path": "package.json",
+      "result": "passed",
+      "summary": "npm run build y git diff --check aprobados."
+    },
+    {
+      "kind": "test",
+      "path": "compose.yaml",
+      "result": "pending",
+      "summary": "Docker Compose, ARM64 y réplica activa pendientes de prueba."
+    }
+  ],
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "ddcdabee10d0181de87addd8c53ec418437642fc",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Revisar el PR de Sprint 001, la evidencia por versión y los pendientes de Docker, ARM64 y réplica activa.",
+  "non_persisted_information": [],
+  "objective": "Preservar implementación, resultados reproducibles y pendientes para la revisión.",
+  "pending": [
+    {
+      "owner": "product_owner",
+      "phase": "Sprint 001 review",
+      "summary": "Revisión y aceptación de Sprint 001."
+    },
+    {
+      "owner": "reviewer",
+      "phase": "Validation",
+      "summary": "Validar Docker Compose, ARM64 y una topología de réplica activa."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "mcp-postgresql",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-postgresql.git"
+  },
+  "references": [
+    {
+      "path": "docs/sprint-000.md",
+      "purpose": "Contratos aprobados de las 20 herramientas",
+      "sha256": "08225cbc724ab8f3d073d0f528de1a92741fe76c5bec2b322a33d31d4b344a56"
+    },
+    {
+      "path": "docs/sprint-001.md",
+      "purpose": "Autorización, decisiones y criterios de Sprint 001",
+      "sha256": "947a4b9a89a63a075400c246aefe38855ede91907057f513685a823596371d5e"
+    },
+    {
+      "path": "package-lock.json",
+      "purpose": "Dependencias exactas",
+      "sha256": "d956f0df1f952580a4e7cb2917fadff821cf7f71c649c7b49aad52eb21978aa4"
+    },
+    {
+      "path": "src/server.ts",
+      "purpose": "Registro MCP y límites de salida",
+      "sha256": "1de74520bd049400f204f77b6fc5621e41b53135d4ae27e2fd3bb71d71fcd4ae"
+    },
+    {
+      "path": "src/database.ts",
+      "purpose": "Conexión y transacciones de diagnóstico",
+      "sha256": "f8aa7f736bed3b163166be0e99627463a41334d045817cbbd8008698951b7702"
+    },
+    {
+      "path": "tests/unit.test.ts",
+      "purpose": "Pruebas unitarias",
+      "sha256": "7e3138819040ad6d5f766e3350e6c9491f519584c44081f466c6bebbcdbe0c8b"
+    },
+    {
+      "path": "tests/postgresql.test.ts",
+      "purpose": "Pruebas reales de integración",
+      "sha256": "a4d10bdd67cd850ae768295ab1d775ab4dd1772b8aa8825d05c539d5c438a0e1"
+    },
+    {
+      "path": "compose.yaml",
+      "purpose": "Configuración candidata de demo",
+      "sha256": "322f057df81eb4ad1b380851d5f132b512e5dfe546ba81e2caa7daaf2b2e9da0"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-001-implementation"
+  },
+  "sprint": {
+    "id": "S001",
+    "task_id": null
+  }
+}
