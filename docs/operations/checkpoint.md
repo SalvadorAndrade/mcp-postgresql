@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-6d9644b68ccd` (schema 1.0).
-- Created (UTC): `2026-12-07T07:18:30Z`.
+- Checkpoint: `chk-b0ab1d248f34` (schema 1.0).
+- Created (UTC): `2026-12-07T07:43:06Z`.
 - Project: `mcp-postgresql`; repository: `https://github.com/SalvadorAndrade/mcp-postgresql.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `ddcdabee10d0181de87addd8c53ec418437642fc`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `60c69acfe9acbc58064f3dc578bcebc005c1cbdb`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -27,30 +27,31 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Evidence
 
-- [passed/test] 8 pruebas unitarias aprobadas con Node.js 24.22.3. (`tests/unit.test.ts`)
-- [passed/test] 26 pruebas stdio aprobadas en cada una de PostgreSQL 16.16, 17.12 y 18.7 sobre Linux x86-64. (`tests/postgresql.test.ts`)
-- [passed/command] npm run build y git diff --check aprobados. (`package.json`)
-- [pending/test] Docker Compose, ARM64 y réplica activa pendientes de prueba. (`compose.yaml`)
+- [passed/test] En macOS ARM64 con Node.js 24.23.0 y PostgreSQL 18.7 de imagen linux/arm64: build aprobado y 26/26 pruebas de integración aprobadas. (`tests/postgresql.test.ts`)
+- [passed/test] get_replication_status verificado con réplica streaming, desconectada y rol base sin pg_read_all_stats; respuestas sin IP, hostname ni nombre de slot. (`docs/sprint-001.md`)
+- [passed/test] GitHub Actions validó Compose linux/arm64 y 26/26 pruebas en a00b4bee27af62e33065b6aaea6ce2a2d9f84fe2, descendiente del commit base e6458f13a2b23ac66baf6f1c1400d7ecf0edca86. (`docs/sprint-001.md`)
+- [passed/command] npm ci auditó 70 paquetes sin vulnerabilidades; Docker Compose y git diff --check aprobados. (`docs/sprint-001.md`)
 
 ## Changes and unpersisted information
 
-- `src/server.ts` — Servidor stdio con las 20 herramientas de solo lectura.
-- `docs/sprint-001.md` — Matriz de aceptación y evidencia por versión.
+- `src/session-tools.ts` — La topología de replicación solo indica observed cuando hay sender o receiver; un slot inactivo no se confunde con una réplica activa.
+- `docs/sprint-001.md` — Evidencia reproducible de macOS ARM64, Compose/PostgreSQL 18.7, 26 pruebas, tres estados de replicación, límites iniciales y decisiones pendientes.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Revisión y aceptación de Sprint 001. (owner: product_owner; phase: Sprint 001 review)
-- Validar Docker Compose, ARM64 y una topología de réplica activa. (owner: reviewer; phase: Validation)
+- Revisar y aceptar Sprint 001; PR #2 debe permanecer en borrador hasta la autorización. (owner: product_owner; phase: Sprint 001 review)
+- Sprint 002 pendiente de autorización explícita; merge y release también requieren autorización separada. (owner: product_owner; phase: Sprint 002 authorization)
 
 ## Constraints
 
-- PostgreSQL de prueba local con datos sintéticos. Sin producción ni cambios de infraestructura externa.
-- El cierre y la publicación de una release dependen de la revisión del Product Owner.
+- PostgreSQL local descartable y datos sintéticos; sin producción ni infraestructura externa.
+- Mantener PR #2 como borrador. No fusionar ni publicar release sin autorización separada.
+- Sprint 002 permanece pendiente de autorización del Product Owner.
 
 ## Next action
 
-Revisar el PR de Sprint 001, la evidencia por versión y los pendientes de Docker, ARM64 y réplica activa.
+Revisar la evidencia de Sprint 001 y decidir su aceptación; autorizar Sprint 002 por separado.
 
 ## Integrity and recovery
 

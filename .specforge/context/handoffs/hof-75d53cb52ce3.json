@@ -1,0 +1,66 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Implementar y validar los 20 diagnósticos de solo lectura autorizados para Sprint 001.",
+    "Publicar la rama de implementación y abrir un PR en borrador."
+  ],
+  "blockers": [],
+  "completed": [
+    "Validación en macOS ARM64 con Node 24.23.0 y PostgreSQL 18.7: npm ci, build e integración 26/26 aprobados.",
+    "Réplica física local comprobada conectada y desconectada; rol base devuelve visibilidad limitada y no se filtran IP, hostname ni slot name.",
+    "Corregido topology para no llamar observada a una instancia que solo conserva un slot inactivo.",
+    "Evidencia actualizada en docs/sprint-001.md; commit en la rama del PR #2."
+  ],
+  "constraints": [
+    "PostgreSQL de prueba local con datos sintéticos. Sin producción ni cambios de infraestructura externa.",
+    "El cierre y la publicación de una release dependen de la revisión del Product Owner."
+  ],
+  "created_at": "2026-12-07T07:43:12Z",
+  "evidence": [
+    {
+      "reference": "docs/sprint-001.md",
+      "summary": "Versiones macOS/Node/Docker/PostgreSQL, npm ci, build y 26/26 pruebas documentados."
+    },
+    {
+      "reference": "docs/sprint-001.md",
+      "summary": "Respuestas conectada, desconectada y rol base documentadas; no exponen IP, hostname ni nombres de slots."
+    },
+    {
+      "reference": "https://github.com/SalvadorAndrade/mcp-postgresql/actions/runs/47771684793/job/146469375574",
+      "summary": "Job linux/arm64 completado con PostgreSQL 18.7 y 26/26 pruebas; commit a00b4bee es descendiente de e6458f1."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "60c69acfe9acbc58064f3dc578bcebc005c1cbdb"
+  },
+  "handoff_id": "hof-75d53cb52ce3",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "a40fd9f6c5d9d49318764c2b64d517e9bb8560c4c7c08cdb53f2506c86711f24"
+  },
+  "next_action": "Revisar la evidencia de Sprint 001 y decidir si se acepta; esperar autorización explícita antes de Sprint 002.",
+  "pending": [
+    "Revisión y aceptación por el Product Owner; mantener PR #2 en borrador.",
+    "Autorizar Sprint 002 por separado. Merge y release requieren autorización independiente."
+  ],
+  "project": {
+    "id": "mcp-postgresql",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-postgresql.git"
+  },
+  "recipient": {
+    "logical_id": "postgresql-reviewer",
+    "role": "reviewer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "postgresql-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-b0ab1d248f34",
+    "sha256": "2641672cd00d2655aae2ab551b71efbe98c8c461b9dc1a4dacd60b3ae296b56e"
+  },
+  "task": "S001 — Revisión del servidor PostgreSQL MCP"
+}
