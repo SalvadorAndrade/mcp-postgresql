@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "id": "mcp-postgresql",
+    "name": "MCP PostgreSQL",
+    "type": "cli",
+    "maturity": "prototype",
+    "risk_classification": "moderate",
+    "visibility": "public",
+    "objective": "Diagnosticar PostgreSQL mediante un servidor MCP de solo lectura.",
+    "problem": "Los operadores repiten consultas de diagnóstico y necesitan resultados consistentes con permisos acotados.",
+    "target_users": [
+      "Desarrolladores y operadores de PostgreSQL"
+    ]
+  },
+  "requirements": {
+    "functional": [
+      "Exponer el catálogo original de 20 herramientas de diagnóstico por stdio.",
+      "Responder de forma controlada cuando una capacidad opcional no esté disponible."
+    ],
+    "non_functional": [
+      "Solo lectura con permisos mínimos y límites de recursos.",
+      "Redactar credenciales y excluir texto SQL de los resultados iniciales."
+    ]
+  },
+  "scope": {
+    "mvp": [
+      "Consultas fijas y resultados de diagnóstico de PostgreSQL.",
+      "Demo local reproducible y verificación de cada herramienta."
+    ],
+    "exclusions": [
+      "SQL arbitrario, escrituras, cambios de configuración y conexiones a producción."
+    ]
+  },
+  "constraints": [
+    "Sprint 000 de Discovery y arquitectura.",
+    "Sin gasto adicional."
+  ],
+  "budget": {
+    "additional_usd": 0
+  },
+  "assumptions": [
+    "El propósito y número de herramientas provienen del informe de transferencia.",
+    "Riesgo moderado propuesto por acceso a estadísticas operativas."
+  ],
+  "open_questions": [
+    {
+      "field": "catalogo",
+      "question": "¿Qué esquemas de entrada y salida se aprueban para las 20 herramientas recuperadas en docs/sprint-000.md?",
+      "blocking": false
+    },
+    {
+      "field": "stack",
+      "question": "¿Se aprueba la arquitectura candidata para Sprint 001?",
+      "blocking": false
+    }
+  ],
+  "success_criteria": [
+    "Propuesta de arquitectura, estrategia de validación y pendientes documentados."
+  ],
+  "explicit_contradictions": []
+}

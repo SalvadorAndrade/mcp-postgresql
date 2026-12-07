@@ -1,0 +1,62 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Corregir contratos documentales de Sprint 000 y conservar las 20 herramientas"
+  ],
+  "blockers": [],
+  "completed": [
+    "Se corrigieron semánticas de reset y ventana de estadísticas por relación",
+    "Se ajustó get_unused_indexes para reportar ventana no verificable sin sugerir borrado",
+    "Se precisó que los tamaños son bytes reportados por PostgreSQL",
+    "Se fijaron los cuatro límites como valores iniciales de prueba"
+  ],
+  "constraints": [
+    "PR #1 permanece Draft",
+    "Sprint 001 no inicia antes de autorización del PO",
+    "Sin merge, release, despliegue, gasto adicional ni conexión a producción"
+  ],
+  "created_at": "2026-12-07T06:54:03Z",
+  "evidence": [
+    {
+      "reference": "docs/sprint-000.md",
+      "summary": "Veinte contratos originales corregidos y límites iniciales de prueba documentados"
+    },
+    {
+      "reference": ".specforge/readiness-discovery.json",
+      "summary": "Perfil de Discovery validado; READY no es aceptación"
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-000-discovery-architecture",
+    "context_commit": "f337be8fc32b3f71bad22624942257390188a857"
+  },
+  "handoff_id": "hof-7df48836a570",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "bbc28ae3b68b7a88da14ee3bc6d1bdf916e53f8cbfe288e73288d30adf09cffc"
+  },
+  "next_action": "El Product Owner revisa los contratos corregidos y decide separadamente si autoriza Sprint 001.",
+  "pending": [
+    "Revisión del Product Owner sobre los contratos corregidos",
+    "Autorización explícita separada de Sprint 001"
+  ],
+  "project": {
+    "id": "mcp-postgresql",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-postgresql.git"
+  },
+  "recipient": {
+    "logical_id": "SalvadorAndrade",
+    "role": "product_owner"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-000-contract-review",
+    "role": "architect"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-ef5b5832ce18",
+    "sha256": "67828a1ae299756caf69d067bbd88fdb5ab31e7053362780a5e99e6135d167b9"
+  },
+  "task": "Revisar las correcciones de contrato de Sprint 000"
+}

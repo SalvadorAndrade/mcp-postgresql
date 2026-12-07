@@ -1,0 +1,61 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Revisar y especificar Sprint 000 en docs/sprint-000.md"
+  ],
+  "blockers": [],
+  "completed": [
+    "Se definieron contratos candidatos para las veinte herramientas originales",
+    "Se validaron nombres, campos contractuales, Discovery, manifest y gates G0-G2",
+    "Se registraron checkpoint y handoff con SpecForge"
+  ],
+  "constraints": [
+    "PR #1 permanece Draft",
+    "No iniciar Sprint 001 antes de aprobación del PO",
+    "No merge, release, despliegue, gasto adicional ni conexión a producción"
+  ],
+  "created_at": "2026-12-07T06:39:23Z",
+  "evidence": [
+    {
+      "reference": "docs/sprint-000.md",
+      "summary": "Catálogo contractual con 20 herramientas y comportamiento de pg_stat_statements ausente/inaccesible"
+    },
+    {
+      "reference": ".specforge/readiness-discovery.json",
+      "summary": "Readiness de Discovery; READY no concede permisos ni aceptación"
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-000-discovery-architecture",
+    "context_commit": "e1a9b7cfb90d94e5606cc574dce46047c8de233d"
+  },
+  "handoff_id": "hof-b7a41829ad37",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "e9e614a217a801ac8ddea5b673563bc64abde893fad4ba3f2d3103196b513f9f"
+  },
+  "next_action": "El Product Owner revisa docs/sprint-000.md y comunica aceptación/cambios; la autorización de Sprint 001 se decide por separado.",
+  "pending": [
+    "Revisión y aceptación del Product Owner para Sprint 000",
+    "Autorización explícita de Sprint 001"
+  ],
+  "project": {
+    "id": "mcp-postgresql",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-postgresql.git"
+  },
+  "recipient": {
+    "logical_id": "SalvadorAndrade",
+    "role": "product_owner"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-000-review",
+    "role": "architect"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-19d0eb711cfe",
+    "sha256": "9ad69b296ca6659447a0294d3aec2e0633a5831dc2505ab3b7c65b829e2d1108"
+  },
+  "task": "Revisar contratos y arquitectura de Sprint 000 antes de autorizar Sprint 001"
+}

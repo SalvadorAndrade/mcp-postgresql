@@ -1,0 +1,133 @@
+{
+  "acceptance_refs": [],
+  "authorized_scope": [
+    "Commit inicial en main y Discovery del Sprint 000 en la rama de desarrollo."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "README.md",
+      "summary": "Baseline Git público"
+    },
+    {
+      "path": ".specforge/discovery.json",
+      "summary": "Discovery declarativo"
+    },
+    {
+      "path": ".specforge/manifest.json",
+      "summary": "Identidad y configuración candidata"
+    },
+    {
+      "path": ".specforge/readiness-discovery.json",
+      "summary": "Perfil de Discovery"
+    },
+    {
+      "path": "docs/sprint-000.md",
+      "summary": "Arquitectura y criterios candidatos"
+    }
+  ],
+  "checkpoint_id": "chk-50d8da73478a",
+  "constraints": [
+    "Sprint 001 requiere autorización y catálogo original.",
+    "Solo lectura. Sin gasto adicional ni conexiones a producción."
+  ],
+  "created_at": "2026-12-07T05:34:32Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": ".specforge/discovery.json",
+      "result": "passed",
+      "summary": "Ejecutado: catálogos Bootstrap VALID y manifest VALID. Recuperado de la conversación de diseño: nombres y propósitos de las 20 herramientas."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/readiness-discovery.json",
+      "result": "passed",
+      "summary": "Ejecutado: G0 READY para Discovery. Evaluación 916d9be6ee799f767a84bf141902ec316d8c5597ba2333a35fd7934a79486efe."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/readiness-discovery.json",
+      "result": "passed",
+      "summary": "Ejecutado: G1 READY para Discovery. Evaluación 38d74b8768569af47382236dee4c512c196f56897cbfe42852cd967aa803ebf9."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/readiness-discovery.json",
+      "result": "passed",
+      "summary": "Ejecutado: G2 READY para Discovery. Evaluación 46b7a6682a28ba32cf4cde265ac51a9dbab2c9a6c75e913239767f7683daa4d5."
+    }
+  ],
+  "git": {
+    "branch": "codex/sprint-000-discovery-architecture",
+    "context_commit": "c21f9dcfb1840064acc6fa9992c03de81da606c3",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Revisar la arquitectura candidata y los propósitos de las 20 herramientas recuperadas antes de autorizar Sprint 001.",
+  "non_persisted_information": [],
+  "objective": "Persistir Discovery y arquitectura candidata para revisión.",
+  "pending": [
+    {
+      "owner": "product_owner",
+      "phase": "Discovery review",
+      "summary": "Revisar la arquitectura y autorizar, si procede, la especificación e implementación de Sprint 001."
+    },
+    {
+      "owner": "architect",
+      "phase": "Sprint 001",
+      "summary": "Definir esquemas de entrada y salida de las 20 herramientas recuperadas."
+    },
+    {
+      "owner": "architect",
+      "phase": "Bootstrap Apply",
+      "summary": "Bootstrap Apply pendiente de un generador compatible con MCP stdio en TypeScript."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "mcp-postgresql",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-postgresql.git"
+  },
+  "references": [
+    {
+      "path": "README.md",
+      "purpose": "Baseline Git público",
+      "sha256": "57c6a146ca07c272ac40c27a65c0123b9720603b3cd320aa6761e03e4af0ce7b"
+    },
+    {
+      "path": ".specforge/discovery.json",
+      "purpose": "Discovery declarativo",
+      "sha256": "13b79e2f612236c4bdc4f46dc30634afbce7c852e6c755f2e5fce0ae70c56f7d"
+    },
+    {
+      "path": ".specforge/manifest.json",
+      "purpose": "Identidad y configuración candidata",
+      "sha256": "61c84f7c077ef4c81981350b0210f820666b77a32494929e166ec1f35e2fc854"
+    },
+    {
+      "path": ".specforge/readiness-discovery.json",
+      "purpose": "Perfil de Discovery",
+      "sha256": "c19c9cbdacc062437138b49cb6c608de165421c3027e4471d6d13cabbc5dd926"
+    },
+    {
+      "path": "docs/sprint-000.md",
+      "purpose": "Arquitectura y criterios candidatos",
+      "sha256": "8690b2682b7a2ce4fb6835e919711b9cf9cce18d1ebd6db1ec55e0b59d28add5"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "architect",
+    "session_id": "sprint-000-discovery"
+  },
+  "sprint": {
+    "id": "S000",
+    "task_id": null
+  }
+}

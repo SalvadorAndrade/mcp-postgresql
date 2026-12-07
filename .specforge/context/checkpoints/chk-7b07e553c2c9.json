@@ -1,0 +1,111 @@
+{
+  "acceptance_refs": [],
+  "authorized_scope": [
+    "Corregir contratos documentales de Sprint 000 y conservar las 20 herramientas",
+    "Actualizar checkpoint y handoff con SpecForge",
+    "Commit y push en codex/sprint-000-discovery-architecture; mantener PR #1 Draft"
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "docs/sprint-000.md",
+      "summary": "Alcance por base, permiso opcional y salida con visibilidad parcial."
+    }
+  ],
+  "checkpoint_id": "chk-7b07e553c2c9",
+  "constraints": [
+    "PR #1 permanece Draft.",
+    "No iniciar Sprint 001 antes de autorización del Product Owner.",
+    "Sin merge, release, despliegue, gasto adicional ni conexión a producción.",
+    "Valores de timeout/concurrencia/salida son iniciales de prueba y no están validados para producción."
+  ],
+  "created_at": "2026-12-07T06:58:59Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "review",
+      "path": "docs/sprint-000.md",
+      "result": "passed",
+      "summary": "Verificados los 20 nombres y el orden, ventana por índice desconocida y límites iniciales para pruebas."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/readiness-discovery.json",
+      "result": "passed",
+      "summary": "G0 READY para Discovery. b0e3705a407bf7752bd89a24b461f1af8973f85d49ef974928ab8c0dd7bff0fc."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/readiness-discovery.json",
+      "result": "passed",
+      "summary": "G1 READY para Discovery. e9565049297787a68cca04dc3fa3b5d8a0ef300f63e6711520e475552d8de453."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/readiness-discovery.json",
+      "result": "passed",
+      "summary": "G2 READY para Discovery. 34f4b7c739f77674b1927822e59ae6c346f57e409b8a5718c5e69f14cef65fb5."
+    }
+  ],
+  "git": {
+    "branch": "codex/sprint-000-discovery-architecture",
+    "context_commit": "b27175a525603afe6fd89f90b5f293df7c109053",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "El Product Owner revisa los contratos corregidos; Sprint 001 queda pendiente de autorización explícita.",
+  "non_persisted_information": [],
+  "objective": "Verificar y completar los ajustes documentales de Sprint 000.",
+  "pending": [
+    {
+      "owner": "product_owner",
+      "phase": "Sprint 000 review",
+      "summary": "Revisar y aceptar o solicitar cambios a los contratos/arquitectura de Sprint 000."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "Sprint 001 authorization",
+      "summary": "Autorizar Sprint 001 por separado; no se inició implementación."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "mcp-postgresql",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-postgresql.git"
+  },
+  "references": [
+    {
+      "path": "docs/sprint-000.md",
+      "purpose": "Contratos corregidos y valores iniciales para pruebas",
+      "sha256": "08225cbc724ab8f3d073d0f528de1a92741fe76c5bec2b322a33d31d4b344a56"
+    },
+    {
+      "path": ".specforge/discovery.json",
+      "purpose": "Alcance y preguntas abiertas de Discovery",
+      "sha256": "13b79e2f612236c4bdc4f46dc30634afbce7c852e6c755f2e5fce0ae70c56f7d"
+    },
+    {
+      "path": ".specforge/manifest.json",
+      "purpose": "Identidad y configuración candidata",
+      "sha256": "61c84f7c077ef4c81981350b0210f820666b77a32494929e166ec1f35e2fc854"
+    },
+    {
+      "path": ".specforge/readiness-discovery.json",
+      "purpose": "Perfil de validación de Discovery",
+      "sha256": "c19c9cbdacc062437138b49cb6c608de165421c3027e4471d6d13cabbc5dd926"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "reviewer",
+    "session_id": "sprint-000-contract-review"
+  },
+  "sprint": {
+    "id": "S000",
+    "task_id": "S000-02"
+  }
+}

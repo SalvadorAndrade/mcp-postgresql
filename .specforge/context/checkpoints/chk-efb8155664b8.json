@@ -1,0 +1,117 @@
+{
+  "acceptance_refs": [],
+  "authorized_scope": [
+    "Revisar y especificar Sprint 000 en docs/sprint-000.md",
+    "Actualizar checkpoint y handoff con SpecForge",
+    "Commit y push a codex/sprint-000-discovery-architecture; mantener PR #1 en borrador"
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "docs/sprint-000.md",
+      "summary": "Define contratos propuestos de entrada, respuesta, permisos, límites, errores y aceptación para las 20 herramientas; añade conducta diferenciada para pg_stat_statements no instalada, no cargada, inaccesible o incompatible."
+    }
+  ],
+  "checkpoint_id": "chk-efb8155664b8",
+  "constraints": [
+    "PR #1 permanece Draft.",
+    "Sprint 001 no inicia sin autorización del Product Owner.",
+    "Sin merge, release, despliegue, gasto adicional ni conexión a producción.",
+    "Readiness READY no equivale a aceptación ni concede permiso."
+  ],
+  "created_at": "2026-12-07T06:40:57Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": null,
+      "result": "passed",
+      "summary": "Ejecutado: git fetch origin y git pull --ff-only; HEAD de la rama de Discovery coincide con la referencia remota e1a9b7cfb90d94e5606cc574dce46047c8de233d antes de editar."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/readiness-discovery.json",
+      "result": "passed",
+      "summary": "Ejecutado: specforge discover COMPLETE y manifest VALID; readiness G0, G1 y G2 READY para Discovery. Los gates no conceden permiso ni aceptación."
+    },
+    {
+      "kind": "command",
+      "path": "docs/sprint-000.md",
+      "result": "passed",
+      "summary": "Ejecutado: catálogo con 20 nombres únicos en orden original; cada uno declara entradas, respuesta, permisos mínimos, límites, errores esperados y aceptación."
+    },
+    {
+      "kind": "command",
+      "path": "docs/sprint-000.md",
+      "result": "passed",
+      "summary": "Ejecutado: git diff --check pasó antes del commit de especificación cee49f5."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/context/checkpoints/chk-19d0eb711cfe.json",
+      "result": "informational",
+      "summary": "Ejecutado: SpecForge audit antes de la persistencia final identificó correctamente que el checkpoint previo se capturó con árbol sucio; se conserva como historial y esta captura limpia lo sustituye como contexto actual."
+    }
+  ],
+  "git": {
+    "branch": "codex/sprint-000-discovery-architecture",
+    "context_commit": "cee49f5ee79bb10bb3811003886b03c75e1fdfe6",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "El Product Owner revisa docs/sprint-000.md y comunica aceptación/cambios; la decisión de Sprint 001 se toma por separado.",
+  "non_persisted_information": [],
+  "objective": "Persistir en un checkpoint limpio la especificación revisable de los contratos de las 20 herramientas de Sprint 000.",
+  "pending": [
+    {
+      "owner": "product_owner",
+      "phase": "Sprint 000 review",
+      "summary": "Revisar y aceptar o solicitar cambios a arquitectura y contratos de Discovery."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "Sprint 001 authorization",
+      "summary": "Decidir por separado si se autoriza Sprint 001; implementación no iniciada."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "mcp-postgresql",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-postgresql.git"
+  },
+  "references": [
+    {
+      "path": "docs/sprint-000.md",
+      "purpose": "Arquitectura candidata y contratos de las veinte herramientas",
+      "sha256": "d3bb62e95154198dbc87a7c9cc5f88339a7cd6d67be3892094778ee38b3608b7"
+    },
+    {
+      "path": ".specforge/discovery.json",
+      "purpose": "Alcance y preguntas abiertas de Discovery",
+      "sha256": "13b79e2f612236c4bdc4f46dc30634afbce7c852e6c755f2e5fce0ae70c56f7d"
+    },
+    {
+      "path": ".specforge/manifest.json",
+      "purpose": "Identidad y configuración candidata",
+      "sha256": "61c84f7c077ef4c81981350b0210f820666b77a32494929e166ec1f35e2fc854"
+    },
+    {
+      "path": ".specforge/readiness-discovery.json",
+      "purpose": "Perfil de gates para Discovery",
+      "sha256": "c19c9cbdacc062437138b49cb6c608de165421c3027e4471d6d13cabbc5dd926"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "architect",
+    "session_id": "s000-tool-contract-review-2026-12-07-final"
+  },
+  "sprint": {
+    "id": "S000",
+    "task_id": "S000-01"
+  }
+}
