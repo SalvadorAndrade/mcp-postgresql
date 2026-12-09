@@ -1,58 +1,57 @@
-# Checkpoint — S000 context persisted
+# Checkpoint — S001 context persisted
 
 This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-7b07e553c2c9` (schema 1.0).
-- Created (UTC): `2026-12-07T06:58:59Z`.
+- Checkpoint: `chk-b0ab1d248f34` (schema 1.0).
+- Created (UTC): `2026-12-07T07:43:06Z`.
 - Project: `mcp-postgresql`; repository: `https://github.com/SalvadorAndrade/mcp-postgresql.git`.
-- Branch: `codex/sprint-000-discovery-architecture`; context commit: `b27175a525603afe6fd89f90b5f293df7c109053`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `60c69acfe9acbc58064f3dc578bcebc005c1cbdb`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-000-contract-review`; role: `reviewer`.
-- Sprint/task: `S000` / `S000-02`.
-- Objective: Verificar y completar los ajustes documentales de Sprint 000.
+- Session: `sprint-001-implementation`; role: `implementer`.
+- Sprint/task: `S001` / `unspecified`.
+- Objective: Preservar implementación, resultados reproducibles y pendientes para la revisión.
 
 ## Authorized scope and references
 
-- Corregir contratos documentales de Sprint 000 y conservar las 20 herramientas
-- Actualizar checkpoint y handoff con SpecForge
-- Commit y push en codex/sprint-000-discovery-architecture; mantener PR #1 Draft
+- Implementar y validar los 20 diagnósticos de solo lectura autorizados para Sprint 001.
+- Publicar la rama de implementación y abrir un PR en borrador.
 - Decisions: (none recorded).
-- Acceptance: (none recorded).
+- Acceptance: AC-101, AC-102, AC-103, AC-104.
 
 ## Evidence
 
-- [passed/review] Verificados los 20 nombres y el orden, ventana por índice desconocida y límites iniciales para pruebas. (`docs/sprint-000.md`)
-- [passed/command] G0 READY para Discovery. b0e3705a407bf7752bd89a24b461f1af8973f85d49ef974928ab8c0dd7bff0fc. (`.specforge/readiness-discovery.json`)
-- [passed/command] G1 READY para Discovery. e9565049297787a68cca04dc3fa3b5d8a0ef300f63e6711520e475552d8de453. (`.specforge/readiness-discovery.json`)
-- [passed/command] G2 READY para Discovery. 34f4b7c739f77674b1927822e59ae6c346f57e409b8a5718c5e69f14cef65fb5. (`.specforge/readiness-discovery.json`)
+- [passed/test] En macOS ARM64 con Node.js 24.23.0 y PostgreSQL 18.7 de imagen linux/arm64: build aprobado y 26/26 pruebas de integración aprobadas. (`tests/postgresql.test.ts`)
+- [passed/test] get_replication_status verificado con réplica streaming, desconectada y rol base sin pg_read_all_stats; respuestas sin IP, hostname ni nombre de slot. (`docs/sprint-001.md`)
+- [passed/test] GitHub Actions validó Compose linux/arm64 y 26/26 pruebas en a00b4bee27af62e33065b6aaea6ce2a2d9f84fe2, descendiente del commit base e6458f13a2b23ac66baf6f1c1400d7ecf0edca86. (`docs/sprint-001.md`)
+- [passed/command] npm ci auditó 70 paquetes sin vulnerabilidades; Docker Compose y git diff --check aprobados. (`docs/sprint-001.md`)
 
 ## Changes and unpersisted information
 
-- `docs/sprint-000.md` — Alcance por base, permiso opcional y salida con visibilidad parcial.
+- `src/session-tools.ts` — La topología de replicación solo indica observed cuando hay sender o receiver; un slot inactivo no se confunde con una réplica activa.
+- `docs/sprint-001.md` — Evidencia reproducible de macOS ARM64, Compose/PostgreSQL 18.7, 26 pruebas, tres estados de replicación, límites iniciales y decisiones pendientes.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Revisar y aceptar o solicitar cambios a los contratos/arquitectura de Sprint 000. (owner: product_owner; phase: Sprint 000 review)
-- Autorizar Sprint 001 por separado; no se inició implementación. (owner: product_owner; phase: Sprint 001 authorization)
+- Revisar y aceptar Sprint 001; PR #2 debe permanecer en borrador hasta la autorización. (owner: product_owner; phase: Sprint 001 review)
+- Sprint 002 pendiente de autorización explícita; merge y release también requieren autorización separada. (owner: product_owner; phase: Sprint 002 authorization)
 
 ## Constraints
 
-- PR #1 permanece Draft.
-- No iniciar Sprint 001 antes de autorización del Product Owner.
-- Sin merge, release, despliegue, gasto adicional ni conexión a producción.
-- Valores de timeout/concurrencia/salida son iniciales de prueba y no están validados para producción.
+- PostgreSQL local descartable y datos sintéticos; sin producción ni infraestructura externa.
+- Mantener PR #2 como borrador. No fusionar ni publicar release sin autorización separada.
+- Sprint 002 permanece pendiente de autorización del Product Owner.
 
 ## Next action
 
-El Product Owner revisa los contratos corregidos; Sprint 001 queda pendiente de autorización explícita.
+Revisar la evidencia de Sprint 001 y decidir su aceptación; autorizar Sprint 002 por separado.
 
 ## Integrity and recovery
 

@@ -1,0 +1,138 @@
+{
+  "acceptance_refs": [
+    "AC-101",
+    "AC-102",
+    "AC-103",
+    "AC-104"
+  ],
+  "authorized_scope": [
+    "Implementar y validar los 20 diagnósticos de solo lectura autorizados para Sprint 001.",
+    "Publicar la rama de implementación y abrir un PR en borrador."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/session-tools.ts",
+      "summary": "La topología de replicación solo indica observed cuando hay sender o receiver; un slot inactivo no se confunde con una réplica activa."
+    },
+    {
+      "path": "docs/sprint-001.md",
+      "summary": "Evidencia reproducible de macOS ARM64, Compose/PostgreSQL 18.7, 26 pruebas, tres estados de replicación, límites iniciales y decisiones pendientes."
+    }
+  ],
+  "checkpoint_id": "chk-b0ab1d248f34",
+  "constraints": [
+    "PostgreSQL local descartable y datos sintéticos; sin producción ni infraestructura externa.",
+    "Mantener PR #2 como borrador. No fusionar ni publicar release sin autorización separada.",
+    "Sprint 002 permanece pendiente de autorización del Product Owner."
+  ],
+  "created_at": "2026-12-07T07:43:06Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "tests/postgresql.test.ts",
+      "result": "passed",
+      "summary": "En macOS ARM64 con Node.js 24.23.0 y PostgreSQL 18.7 de imagen linux/arm64: build aprobado y 26/26 pruebas de integración aprobadas."
+    },
+    {
+      "kind": "test",
+      "path": "docs/sprint-001.md",
+      "result": "passed",
+      "summary": "get_replication_status verificado con réplica streaming, desconectada y rol base sin pg_read_all_stats; respuestas sin IP, hostname ni nombre de slot."
+    },
+    {
+      "kind": "test",
+      "path": "docs/sprint-001.md",
+      "result": "passed",
+      "summary": "GitHub Actions validó Compose linux/arm64 y 26/26 pruebas en a00b4bee27af62e33065b6aaea6ce2a2d9f84fe2, descendiente del commit base e6458f13a2b23ac66baf6f1c1400d7ecf0edca86."
+    },
+    {
+      "kind": "command",
+      "path": "docs/sprint-001.md",
+      "result": "passed",
+      "summary": "npm ci auditó 70 paquetes sin vulnerabilidades; Docker Compose y git diff --check aprobados."
+    }
+  ],
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "60c69acfe9acbc58064f3dc578bcebc005c1cbdb",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Revisar la evidencia de Sprint 001 y decidir su aceptación; autorizar Sprint 002 por separado.",
+  "non_persisted_information": [],
+  "objective": "Preservar implementación, resultados reproducibles y pendientes para la revisión.",
+  "pending": [
+    {
+      "owner": "product_owner",
+      "phase": "Sprint 001 review",
+      "summary": "Revisar y aceptar Sprint 001; PR #2 debe permanecer en borrador hasta la autorización."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "Sprint 002 authorization",
+      "summary": "Sprint 002 pendiente de autorización explícita; merge y release también requieren autorización separada."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "mcp-postgresql",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-postgresql.git"
+  },
+  "references": [
+    {
+      "path": "docs/sprint-000.md",
+      "purpose": "Contratos aprobados de las 20 herramientas",
+      "sha256": "08225cbc724ab8f3d073d0f528de1a92741fe76c5bec2b322a33d31d4b344a56"
+    },
+    {
+      "path": "docs/sprint-001.md",
+      "purpose": "Autorización, decisiones y criterios de Sprint 001",
+      "sha256": "64097d454cb5a35bf5348e62f6cffc59b5ae404b596d8c4bd09aaaf89a7a662a"
+    },
+    {
+      "path": "package-lock.json",
+      "purpose": "Dependencias exactas",
+      "sha256": "d956f0df1f952580a4e7cb2917fadff821cf7f71c649c7b49aad52eb21978aa4"
+    },
+    {
+      "path": "src/server.ts",
+      "purpose": "Registro MCP y límites de salida",
+      "sha256": "1de74520bd049400f204f77b6fc5621e41b53135d4ae27e2fd3bb71d71fcd4ae"
+    },
+    {
+      "path": "src/database.ts",
+      "purpose": "Conexión y transacciones de diagnóstico",
+      "sha256": "f8aa7f736bed3b163166be0e99627463a41334d045817cbbd8008698951b7702"
+    },
+    {
+      "path": "tests/unit.test.ts",
+      "purpose": "Pruebas unitarias",
+      "sha256": "7e3138819040ad6d5f766e3350e6c9491f519584c44081f466c6bebbcdbe0c8b"
+    },
+    {
+      "path": "tests/postgresql.test.ts",
+      "purpose": "Pruebas reales de integración",
+      "sha256": "a4d10bdd67cd850ae768295ab1d775ab4dd1772b8aa8825d05c539d5c438a0e1"
+    },
+    {
+      "path": "compose.yaml",
+      "purpose": "Configuración candidata de demo",
+      "sha256": "322f057df81eb4ad1b380851d5f132b512e5dfe546ba81e2caa7daaf2b2e9da0"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-001-implementation"
+  },
+  "sprint": {
+    "id": "S001",
+    "task_id": null
+  }
+}
